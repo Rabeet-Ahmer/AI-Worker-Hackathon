@@ -8,12 +8,15 @@
 
 Welcome, readers of [The AI Agent Factory](https://agentfactory.panaversity.org/)! If you have finished your study for [PCAO-F](https://agentfactory.panaversity.org/appendices/exams/associate-foundations/overview/) (Panaversity Certified Associate: Foundations), congratulations: you already know how to work with AI agents and manage the work they do. Now it's time to build. This bootcamp is your hands-on preparation for **CCDV-F** (Claude Certified Developer: Foundations), Anthropic's developer exam, and for **PCDV-F** (Panaversity Certified Developer: Foundations), the Panaversity exam that mirrors it. Just as important, it teaches you to monetize these skills in the international market: building MCP apps for paying clients as a **Forward Deployed Engineer (FDE)** or for your own startup.
 
+> [!NOTE]
+> **🏆 Pakistan's First FDE Hackathon: Build and Sell MCP Apps.** Complete this bootcamp in your fork and submit it by **Sunday 13 December 2026, 11:59 PM (PKT)** for a chance to work with Zia Khan and his team on Business MCP Apps for the international market. Open to everyone in Pakistan, free to enter. **[Read the hackathon announcement](docs/fde-hackathon.md)**.
+
 > [!TIP]
 > **💰 On a budget?** Start with our student guide **[Affordable Agentic AI Development](docs/affordable-agentic-ai.md)**: which AI tools are free, what is worth paying for, and how to compare costs before you buy. See also [What it costs](#what-it-costs) for this bootcamp.
 
 MCP turns two! Anthropic released the Model Context Protocol in November 2024. What started as a way to connect AI apps to tools and data is now becoming the standard for how agents communicate and orchestrate work. MCP also standardizes interactive apps that render inside the chat, through the MCP Apps extension.
 
-MCP's second year was about agents. The [2026-07-28 spec](https://modelcontextprotocol.io/specification/2026-07-28/changelog) made the protocol stateless, with no sessions, so a server runs behind any load balancer, and new features now arrive as optional extensions that clients adopt one at a time. On MCP's second birthday (November 24, 2026), Anthropic made Tasks and Elicitation generally available in Claude, put Skills over MCP into public beta, and announced file uploads. In this bootcamp we learn to build **remote MCP servers** that use these capabilities, one small, incremental step at a time.
+MCP's second year was about agents. The [2026-07-28 spec](https://modelcontextprotocol.io/specification/2026-07-28/changelog) made the protocol stateless, with no sessions, so a server runs behind any load balancer, and new features now arrive as optional extensions that clients adopt one at a time. On MCP's second birthday (November 24, 2026), Anthropic made Tasks and Elicitation generally available in Claude, put Skills over MCP into public beta, and announced file uploads. The maintainers' own [two-year look back](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/) counts more than 2,500 contributors and over 5 billion SDK downloads, most of them in the past year, and since December 2025 MCP has been governed by the vendor-neutral Agentic AI Foundation under the Linux Foundation. The next spec release is planned for March 2027. In this bootcamp we learn to build **remote MCP servers** that use these capabilities, one small, incremental step at a time.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-mcp-timeline-dark.png">
@@ -77,6 +80,29 @@ Each step's README opens with **🏬 Stockroom's ask**: what the client needs fr
 | Durable jobs | [Cloudflare Workflows](https://developers.cloudflare.com/workflows/) |
 | Payments | [Stripe](https://docs.stripe.com/) in test mode (step 20) |
 | Target clients | claude.ai and Claude Desktop (primary testing), plus ChatGPT |
+
+### Why this stack
+
+These choices form one stack, which we call **the Agent Factory Stack**: **TypeScript** as the language, **Cloudflare** as the infrastructure, **Better Auth** for identity, **Neon Postgres** as the system of record, with **pgvector** inside it for search by meaning, and **MCP** as the way AI clients reach your app. Its main advantage is architectural:
+
+- **Serverless-first.** Your server is a Cloudflare Worker that runs per request, and Neon runs Postgres the same way. There is no machine to size or keep running.
+- **Inexpensive to start.** Cloudflare's free plan needs no credit card, every step fits Cloudflare's and Neon's free plans, and the user's AI client pays for the model, so you can build and demo for a client before you pay for hosting (see [Costs and cleanup](docs/costs-and-cleanup.md)).
+- **Scales on demand.** The same code serves ten users or ten thousand. The database is the part you plan for, in steps 6 and 7.
+- **No servers to manage.** No virtual machines, patching or load balancers: `wrangler deploy` publishes your app, and Cloudflare and Neon run the infrastructure.
+
+Why TypeScript rather than Python, and Workers rather than containers? An MCP app is integration engineering, not machine learning: see [TypeScript and Workers by Default](docs/why-typescript-and-workers.md), and [Cloudflare Workers or Google Cloud Run?](docs/workers-vs-cloud-run.md) for the strongest alternative host.
+
+It is Panaversity's recommended default for MCP apps, not an industry standard. The idea behind it:
+
+> **Build the business capabilities. Expose them through MCP. Let AI clients provide the intelligence. Keep business data in a reliable system of record.**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-agent-factory-stack-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/diagram-agent-factory-stack-light.png">
+  <img src="assets/diagram-agent-factory-stack-light.png" alt="The Agent Factory Stack in five layers. Intelligence: Claude, ChatGPT or any MCP client runs the model. Protocol: MCP over Streamable HTTP at /mcp with OAuth sign-in, MCP Apps screens and Skills over MCP. Your app, in TypeScript on Cloudflare Workers: the MCP server (step 1), Better Auth (step 4), React widgets (step 9) and skills (step 10). Platform services added as needed: Workers KV (2), D1 (4), Hyperdrive (6), Workers AI (8), Durable Objects (11), Queues (12), Workflows (13). System of record: Neon Postgres with row-level security (steps 5 to 7) and pgvector for search by meaning in the same tables (step 8)." width="100%">
+</picture>
+
+Read **[The Agent Factory Stack](docs/agent-factory-stack.md)** for how an MCP app differs from a traditional web app, which Cloudflare service arrives in which step, why we use Better Auth rather than a second OAuth server and Hyperdrive in front of Neon, which libraries we leave out, and the honest trade-off: what ties you to Cloudflare and what moves with you.
 
 ## Getting started
 
