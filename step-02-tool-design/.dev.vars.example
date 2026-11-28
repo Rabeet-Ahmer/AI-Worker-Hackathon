@@ -1,0 +1,2 @@
+# No environment secrets are required for Step 01 (unauthenticated hello world).
+# Copy this file to .dev.vars in later steps when secrets or API keys are added.
