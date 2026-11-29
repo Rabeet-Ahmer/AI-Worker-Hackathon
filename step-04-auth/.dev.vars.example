@@ -1,0 +1,7 @@
+# Required in local development (.dev.vars) and production (`wrangler secret put BETTER_AUTH_SECRET`).
+# Generate a strong random value (32+ bytes), e.g.:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+BETTER_AUTH_SECRET=replace-with-32-byte-random-secret
+
+# Optional override for the canonical auth base URL (defaults to the incoming request origin).
+# BETTER_AUTH_URL=http://localhost:8787

@@ -1,0 +1,18 @@
+import type { CallToolResult } from "@modelcontextprotocol/server";
+import { NotesStoreError } from "../notes/store.js";
+
+/** Builds a recoverable MCP tool error result instead of throwing out of a handler. */
+export function toolError(message: string): CallToolResult {
+  return {
+    isError: true,
+    content: [{ type: "text", text: message }],
+  };
+}
+
+/** Converts store/runtime exceptions into actionable tool errors for the model. */
+export function toToolError(error: unknown, fallbackMessage: string): CallToolResult {
+  if (error instanceof NotesStoreError) {
+    return toolError(error.message);
+  }
+  return toolError(fallbackMessage);
+}
