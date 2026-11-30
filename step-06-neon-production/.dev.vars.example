@@ -1,0 +1,17 @@
+# Required in local development (.dev.vars) and production (`wrangler secret put BETTER_AUTH_SECRET`).
+# Generate a strong random value (32+ bytes), e.g.:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+BETTER_AUTH_SECRET=replace-with-32-byte-random-secret
+
+# Optional override for the canonical auth base URL (defaults to the incoming request origin).
+# BETTER_AUTH_URL=http://localhost:8787
+
+# Owner-role Neon Postgres connection string for the DEV branch (`step-06-dev`).
+# Used ONLY by local CLI scripts (`npm run db:migrate`, `npm run db:seed`, `npm run db:setup-role`, `npm run test:rls`).
+# NEVER deploy the owner-role URL to Cloudflare Workers or Hyperdrive!
+DATABASE_URL=postgresql://neondb_owner:password@ep-dev-example.region.aws.neon.tech/neondb?sslmode=require
+
+# Least-privilege connector role (`stockroom_connector`, no BYPASSRLS, no DDL) on the DEV branch (`step-06-dev`).
+# Used by `wrangler dev` via Hyperdrive's local override and by `npm run test:rls`.
+CONNECTOR_DATABASE_URL=postgresql://stockroom_connector:password@ep-dev-example.region.aws.neon.tech/neondb?sslmode=require
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://stockroom_connector:password@ep-dev-example.region.aws.neon.tech/neondb?sslmode=require
